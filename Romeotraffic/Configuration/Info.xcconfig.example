@@ -1,0 +1,9 @@
+# Secrets and environment settings
+
+# Do not put real API secrets in this repository.
+# Copy this file to a local .xcconfig and add it to Xcode configuration.
+
+AIS_API_KEY =
+AIS_API_BASE_URL =
+ADMOB_APP_ID =
+ADMOB_BANNER_AD_UNIT_ID =

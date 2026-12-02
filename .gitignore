@@ -1,0 +1,10 @@
+build/
+DerivedData/
+*.xcuserstate
+*.xcworkspace/xcuserdata/
+*.xcconfig
+!*.xcconfig.example
+.env
+.env.*
+*.p12
+*.mobileprovision
