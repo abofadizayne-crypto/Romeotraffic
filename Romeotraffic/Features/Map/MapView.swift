@@ -4,6 +4,7 @@ import MapKit
 struct MapView: View {
     let vessels: [Vessel]
     let onSelect: (Vessel) -> Void
+
     @State private var position = MapCameraPosition.region(
         MKCoordinateRegion(
             center: CLLocationCoordinate2D(latitude: 36.8065, longitude: 10.1815),
@@ -20,20 +21,22 @@ struct MapView: View {
                     } label: {
                         Image(systemName: "sailboat.fill")
                             .font(.title3)
-                            .padding(8)
-                            .background(.ultraThickMaterial)
+                            .foregroundStyle(.white)
+                            .padding(9)
+                            .background(Color.blue.gradient)
                             .clipShape(Circle())
+                            .shadow(radius: 3)
                     }
+                    .buttonStyle(.plain)
                 }
             }
-            UserAnnotation()
         }
         .mapStyle(.hybrid)
         .mapControls {
             MapCompass()
             MapScaleView()
             MapPitchToggle()
-            MapUserLocationButton()
         }
+        .ignoresSafeArea(edges: .bottom)
     }
 }

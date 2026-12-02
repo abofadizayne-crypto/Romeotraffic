@@ -17,7 +17,6 @@ final class RomeotrafficViewModel: ObservableObject {
         isLoading = true
         errorMessage = nil
         defer { isLoading = false }
-
         do {
             vessels = try await service.fetchNearby(latitude: 36.8065, longitude: 10.1815, radiusNM: 500)
         } catch {
@@ -26,17 +25,16 @@ final class RomeotrafficViewModel: ObservableObject {
     }
 
     func search() async {
-        guard !searchText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
+        let query = searchText.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !query.isEmpty else {
             await load()
             return
         }
-
         isLoading = true
         errorMessage = nil
         defer { isLoading = false }
-
         do {
-            vessels = try await service.search(query: searchText)
+            vessels = try await service.search(query: query)
         } catch {
             errorMessage = error.localizedDescription
         }

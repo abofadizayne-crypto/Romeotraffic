@@ -5,36 +5,36 @@ struct RomeotrafficMapScreen: View {
     @State private var selectedVessel: Vessel?
 
     var body: some View {
-        ZStack(alignment: .bottom) {
+        ZStack(alignment: .top) {
             MapView(vessels: viewModel.vessels) { vessel in
                 selectedVessel = vessel
             }
 
-            if viewModel.isLoading {
-                ProgressView()
-                    .padding()
-                    .background(.ultraThickMaterial)
-                    .clipShape(Capsule())
-                    .padding(.bottom, 24)
+            HStack(spacing: 8) {
+                Circle().fill(.orange).frame(width: 8, height: 8)
+                Text("وضع تجريبي · بيانات غير مباشرة")
+                    .font(.caption.weight(.semibold))
+                Spacer()
+                if viewModel.isLoading { ProgressView().controlSize(.small) }
             }
-
-            if let errorMessage = viewModel.errorMessage {
-                Text(errorMessage)
-                    .font(.caption)
-                    .foregroundStyle(.red)
-                    .padding(10)
-                    .background(.ultraThickMaterial)
-                    .clipShape(Capsule())
-                    .padding(.bottom, 24)
-            }
+            .padding(.horizontal, 12)
+            .padding(.vertical, 10)
+            .background(.regularMaterial, in: Capsule())
+            .padding(.horizontal)
+            .padding(.top, 8)
         }
         .navigationTitle("Romeotraffic")
+        .navigationBarTitleDisplayMode(.inline)
         .searchable(text: $viewModel.searchText, prompt: "اسم السفينة أو MMSI")
-        .onSubmit(of: .search) {
-            Task { await viewModel.search() }
-        }
-        .task {
-            await viewModel.load()
+        .onSubmit(of: .search) { Task { await viewModel.search() } }
+        .task { await viewModel.load() }
+        .alert("تعذر تحميل بيانات السفن", isPresented: Binding(
+            get: { viewModel.errorMessage != nil },
+            set: { if !$0 { viewModel.errorMessage = nil } }
+        )) {
+            Button("حسناً", role: .cancel) { viewModel.errorMessage = nil }
+        } message: {
+            Text(viewModel.errorMessage ?? "يرجى المحاولة لاحقاً")
         }
         .sheet(item: $selectedVessel) { vessel in
             NavigationStack {
